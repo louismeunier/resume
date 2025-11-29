@@ -1,0 +1,260 @@
+% article class because we want to fully customize the page and not use a cv template
+\documentclass[a4paper,12pt]{article}
+
+%----------------------------------------------------------------------------------------
+%	FONT
+%----------------------------------------------------------------------------------------
+
+% % fontspec allows you to use TTF/OTF fonts directly
+% \usepackage{fontspec}
+% \defaultfontfeatures{Ligatures=TeX}
+
+% % modified for ShareLaTeX use
+% \setmainfont[
+% SmallCapsFont = Fontin-SmallCaps.otf,
+% BoldFont = Fontin-Bold.otf,
+% ItalicFont = Fontin-Italic.otf
+% ]
+% {Fontin.otf}
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip} 	
+
+
+\usepackage{libertine}
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{xcolor-solarized}
+\usepackage[scale=0.9, bottom=0.25in, top=0.25in]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}				
+\usepackage{multicol}
+\usepackage{multirow}
+
+
+
+%CV Sections inspired by: 
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{5pt}{4pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+% \definecolor{linkcolour}{RGB}{77, 114, 152}
+\hypersetup{colorlinks,breaklinks,urlcolor=solarized-blue,linkcolor=solarized-blue}
+\addbibresource{citations.bib}
+\setlength\bibitemsep{1em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+%----------------------------------------------------------------------------------------
+%	BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty} 
+
+%----------------------------------------------------------------------------------------
+%	TITLE
+%----------------------------------------------------------------------------------------
+
+% \begin{tabularx}{\linewidth}{ @{}X X@{} }
+% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
+% \raisebox{-0.05\height}\faGithub\ username \ | \
+% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
+% \end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Louis Meunier}\\\\
+ \href{mailto:louismeunier123@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ louismeunier123@gmail.com} \ $|$ \ 
+\href{tel:(518) 360-9544}{\raisebox{-0.05\height}\faMobile \ +1 (518) 360-9544} \ $|$ \ \href{https://louismeunier.net/}{\raisebox{-0.05\height}\faLaptop\ louismeunier.net} \ $|$ \ 
+\href{https://www.linkedin.com/in/louis-meunier-112b55203/}{\raisebox{-0.05\height}\faLinkedin\ Louis Meunier} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+% EXPERIENCE SECTIONS
+%----------------------------------------------------------------------------------------
+
+%Interests/ Keywords/ Summary
+% \section{Summary}
+% This CV can also be automatically complied and published using GitHub Actions. For details, \href{https://github.com/jitinnair1/autoCV}{click here}.
+
+%Experience
+\section{Experiences}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+    \textbf{Undergraduate Course Assistant}\\McGill University - Funded by TEAM & \hfill Sep '24 - Present \\[3.75pt]
+    \multicolumn{2}{@{}X@{}}{\begin{minipage}[t]{\linewidth}
+        \begin{itemize}[nosep,after=\strut, leftmargin=2em, itemsep=3pt]
+            \item[--] Prepared and graded assignments for MATH326/376, Nonlinear Dynamics and Chaos (Fall 2024, 2025) for Prof. Antony Humphries, and MATH255, Honours Analysis 2 (Winter 2025) for Prof. Jerome Vétois
+            \item[--] Tutor at the Math Department Helpdesk for 5 hours a week, offering drop-in help for various courses from the 100 to 400 level
+            % \newline
+        \end{itemize}
+        \end{minipage}
+}
+\end{tabularx}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+    \textbf{Research Intern}\\McGill University - Funded by SURA & \hfill May '25 - Present \\[3.75pt]
+    \multicolumn{2}{@{}X@{}}{\begin{minipage}[t]{\linewidth}
+        \begin{itemize}[nosep,after=\strut, leftmargin=2em, itemsep=3pt]
+            \item[--] Summer research in probability and geometry theory under the supervision of Prof. Linan Chen
+            \item[--] Worked on extending results on the changes in geometry of random fields under diffeomorphisms known for 2 dimensions to arbitrary dimensions
+            % \newline
+        \end{itemize}
+        \end{minipage}
+}
+\end{tabularx}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+    \textbf{Research Intern}\\McGill University - Funded by SURA \\ \href{https://louismeunier.net//images/MATH470Report-LouisMeunier.pdf}{Research summary} & \hfill May - Dec '24 \\[3.75pt]
+    \multicolumn{2}{@{}X@{}}{\begin{minipage}[t]{\linewidth}
+        \begin{itemize}[nosep,after=\strut, leftmargin=2em, itemsep=3pt]
+            \item[--] Summer research in theoretical numerical analysis under the supervision of Prof. Jean-Christophe Nave
+            \item[--] Worked on formalizing and characterizing discrete conservation laws arising from finite difference discretizations of partial differential equations
+            % \newline
+        \end{itemize}
+        \end{minipage}
+}
+\end{tabularx}
+% TODO maybe remove this/add to a lower, less detailed experience section?
+% \begin{tabularx}{\linewidth}{ @{}l r@{} }
+%     \textbf{VP - Academic}\\\href{https://sumsmcgill.ca/}{McGill Society of Undergraduate Math Students} & \hfill May '24 - Present \\[3.75pt]
+%     \multicolumn{2}{@{}X@{}}{\begin{minipage}[t]{\linewidth}
+%         \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt]
+%             \item[--] Represent the interests of undergraduate students, facilitating communication between staff and student
+%             \item[--] Organize review sessions and materials, aide the department in planning academic events
+%             % \newline
+%         \end{itemize}
+%         \end{minipage}
+% }
+% \end{tabularx}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+    \textbf{VP - Events}\\\href{https://diversityinmath.ssmu.ca}{McGill Diversity in Math} & \hfill Sep '22 - Present \\[3.75pt]
+    \multicolumn{2}{@{}X@{}}{\begin{minipage}[t]{\linewidth}
+        \begin{itemize}[nosep,after=\strut, leftmargin=2em, itemsep=3pt]
+            \item[--] Organize events to promote diversity in mathematics at McGill University, ranging from workshops to study sessions to speaker panels
+            \item[--] Membership includes around 230 undergraduate students and 20 graduate students
+            \item[--] Frequently communicate with McGill Math Department professors to enact meaningful changes for students, new opportunities, and promote inclusivity
+            \item[--] Previously served as First-Year Representative; President
+        \end{itemize}
+        \end{minipage}
+}
+\end{tabularx}
+% \begin{tabularx}{\linewidth}{ @{}l r@{} }
+% \textbf{Speedcubing Competition Delegate } \\World Cube Association & \hfill Jun '19 - Present\\[3.75pt]
+% \multicolumn{2}{@{}X@{}}{
+% \begin{minipage}[t]{\linewidth}
+%     \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt]
+%         \item[--] Volunteer as a Rubik's Cube competition organizer with the World Cube Association (WCA) and SpeedcubingCanada (SCC), working primarily throughout Upstate New York and Québec 
+%         \item[--] \href{https://www.worldcubeassociation.org/delegates}{Delegate} since January 2023, officiating at competitions and training new organizers
+%         \item[--] Highlights: organizing the first New York State Championship (2022), Mid-Atlantic Championship (2023), and the 2023 Canadian Championship
+%     \end{itemize}
+%     \end{minipage}
+% }
+% \end{tabularx}
+% \begin{tabularx}{\linewidth}{ @{}l r@{} }
+%     \textbf{Tutor,} Huntington Learning Center & \hfill May '23 - August '23 \\[3.75pt]
+%     \multicolumn{2}{@{}X@{}}{\begin{minipage}[t]{\linewidth}
+%         \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt]
+%             \item[--] Tutored students in math and science, ranging from elementary to high school.
+%         \end{itemize}
+%         \end{minipage}
+%     }
+% \end{tabularx}
+
+% \begin{tabularx}{\linewidth}{ @{}l r@{} }
+% \textbf{Software Developer, } CubingAtHome & \hfill Jan '21 - Jun '21 \\[3.75pt]
+% \multicolumn{2}{@{}X@{}}{\begin{minipage}[t]{\linewidth}
+%     \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt]
+%         \item[--] Volunteered for CubingAtHome, the largest virtual online Rubik's Cube competition series in the world with around 800 regular competitors.
+%         \item[--] Worked on both front and back end, working primarily with React and Firebase.\newline
+%     \end{itemize}
+%     \end{minipage}
+% }
+% \end{tabularx}
+%Projects
+\section{Projects \hfill {\small\normalfont\href{https://louismeunier.net/math}{louismeunier.net/math}}}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+    \multicolumn{2}{@{}X@{}}{Various personal math and coding projects, on topics such stochastic differential equations, variational calculus, symmetry methods for PDEs, geometric visualizations, data analysis, etc.. Made using Mathematica, Julia, R, Python.}  \\
+% \textbf{biking map} & \hfill \href{https://bike.louismeunier.net}{bike.louismeunier.net} \\[3.75pt]
+% \multicolumn{2}{@{}X@{}}{An interactive map and analyzer of my bike rides, automatically updating. Built with Firebase, Svelte, and Netlify, integrated with the Strava API.}  \\
+
+% \textbf{Mathematics/Programming Projects} & \hfill \href{https://louismeunier.net/math}{louismeunier.net/math} \\[3.75pt]
+% \multicolumn{2}{@{}X@{}}{
+%     % \hspace{1.5em}
+%     Various programs and scripts I have written with particular math in mind. Languages used include Mathematica, Julia, R, Matlab.}  \\
+% \textbf{Personal Website} & \hfill \href{https://louismeunier.net}{louismeunier.net} \\[3.75pt]
+% \multicolumn{2}{@{}X@{}}{
+%     % \hspace{1.5em} 
+%     My personal website, where I post various things regarding my own personal interests, mathematics, course notes, coding projects, etc.. The site is made with Hugo.} 
+
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{X@{}l X@{}}	
+\textbf{BSc. Honours Mathematics} \, \normalsize (GPA: 3.97) &  2022 - 2026 (expected)\\ 
+McGill University & \\
+
+\hspace{-.5em}\begin{tabular}{p{3cm} p{.8\linewidth}}
+    {\small Academic Awards:}& {– A.D. Pelletier Scholarship in Mathematics \& Statistics (2025-26)\newline – Science Undergraduate Research Award (2024, 2025)\newline – Tomlinson Engagement Award for Mentoring (2024, 2025)\newline – Dean's Honour List (2022, 2024)}
+\end{tabular} & \hfill\vspace{.5em} 
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS
+%----------------------------------------------------------------------------------------
+% \section{Publications}
+% \begin{refsection}[citations.bib]
+% \nocite{*}
+% \printbibliography[heading=none]
+% \end{refsection}
+
+%----------------------------------------------------------------------------------------
+%	SKILLS
+%----------------------------------------------------------------------------------------
+
+\section{Other Experiences}
+\textbf{VP Academic} of McGill Society of Undergraduate Math Students (2024 - 2025)\\
+\textbf{World Cube Association Delegate} (2023 - Present)
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+    \textit{Programming: } &  \normalsize{LaTeX, Typst, Mathematica, R, Julia, Python}\\
+    \textit{Languages: } & \normalsize{English, French}
+\end{tabularx}
+
+\vfill
+\center{\tiny Last updated: \today}
+
+\end{document}
